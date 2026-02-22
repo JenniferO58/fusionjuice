@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Juices — Fusion Juice</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--card:#fff;--border:#d1d1db;--radius:.5rem;--shadow:0 1px 3px 0 rgb(0 0 0/.1),0 1px 2px -1px rgb(0 0 0/.1);--shadow-lg:0 10px 15px -3px rgb(0 0 0/.1),0 4px 6px -4px rgb(0 0 0/.1);--shadow-md:0 4px 6px -1px rgb(0 0 0/.1),0 2px 4px -2px rgb(0 0 0/.1);--shadow-sm:0 1px 2px 0 rgb(0 0 0/.05);--shadow-xl:0 20px 25px -5px rgb(0 0 0/.1),0 8px 10px -6px rgb(0 0 0/.1);--shadow-2xl:0 25px 50px -12px rgb(0 0 0/.25);--muted:#f7f7f8;--muted-fg:#6c6c89;--orange:#FF6B2B;--yellow:#FFD93D;--green:#4CAF6E;--lime:#A8E063;--pink:#FF85A1;--purple:#C77DFF;--cream:#FFF8F0;--dark:#1A1A1A;--mid:#3D3D3D}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--dark);overflow-x:hidden;cursor:none}
+a{text-decoration:none;color:inherit}
+button{font-family:'DM Sans',sans-serif;cursor:pointer;border:none;background:none}
+
+/* CURSOR */
+.cursor{width:18px;height:18px;background:var(--orange);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .3s,height .3s,background .3s;mix-blend-mode:multiply}
+.cursor-ring{width:42px;height:42px;border:2px solid var(--orange);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:all .15s ease;opacity:.5}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;border-bottom:1px solid transparent;transition:background .35s,border-color .35s,box-shadow .35s}
+nav.scrolled{background:rgba(255,248,240,.92);backdrop-filter:blur(16px);border-color:var(--border);box-shadow:var(--shadow)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;max-width:1160px;margin:0 auto;padding:0 28px;height:64px}
+.nav-logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;letter-spacing:-.4px;color:var(--dark)}
+.nav-logo-mark{width:32px;height:32px;background:var(--orange);border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0}
+.nav-links{display:flex;align-items:center;gap:2px;list-style:none}
+.nav-links a{padding:7px 13px;border-radius:var(--radius);font-size:14px;font-weight:500;color:var(--muted-fg);transition:color .2s,background .2s}
+.nav-links a:hover{color:var(--dark);background:var(--muted)}
+.nav-links a.active{color:var(--orange);background:rgba(255,107,43,.08)}
+.nav-right{display:flex;align-items:center;gap:8px}
+.nav-cta{display:inline-flex;align-items:center;gap:6px;padding:8px 18px;border-radius:var(--radius);font-size:14px;font-weight:600;color:#fff;background:var(--orange);box-shadow:var(--shadow-sm);transition:filter .2s,box-shadow .2s,transform .2s;white-space:nowrap}
+.nav-cta:hover{filter:brightness(1.08);box-shadow:0 6px 20px rgba(255,107,43,.35);transform:translateY(-1px)}
+.hamburger{display:none;width:36px;height:36px;flex-direction:column;align-items:center;justify-content:center;gap:5px;border-radius:var(--radius);border:1px solid var(--border);transition:background .2s}
+.hamburger:hover{background:var(--muted)}
+.hamburger span{display:block;width:16px;height:1.5px;background:var(--dark);border-radius:2px}
+
+/* DRAWER */
+.drawer-overlay{display:none;position:fixed;inset:0;z-index:940;background:rgba(0,0,0,.4)}
+.drawer-overlay.show{display:block}
+.mobile-drawer{position:fixed;top:0;right:0;bottom:0;width:280px;background:var(--cream);border-left:1px solid var(--border);z-index:950;transform:translateX(100%);transition:transform .38s cubic-bezier(.76,0,.24,1);padding:72px 20px 32px;display:flex;flex-direction:column;gap:3px;box-shadow:var(--shadow-2xl)}
+.mobile-drawer.open{transform:translateX(0)}
+.mobile-drawer a{display:block;padding:12px 14px;border-radius:var(--radius);font-size:15px;font-weight:500;color:var(--dark);transition:background .2s}
+.mobile-drawer a:hover{background:rgba(0,0,0,.04)}
+.mob-close{position:absolute;top:16px;right:16px;width:36px;height:36px;border-radius:var(--radius);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:16px;color:var(--muted-fg);transition:all .2s}
+.drawer-foot{margin-top:auto;padding-top:20px;border-top:1px solid var(--border)}
+.drawer-cta{display:block;text-align:center;padding:12px 20px;border-radius:var(--radius);background:var(--orange);color:#fff;font-weight:600;font-size:15px}
+
+/* PAGE HERO */
+.page-hero{padding:120px 48px 60px;background:var(--dark);color:#fff;position:relative;overflow:hidden}
+.page-hero::before{content:'';position:absolute;top:-120px;right:-80px;width:500px;height:500px;background:radial-gradient(circle,rgba(255,107,43,.2) 0%,transparent 70%);border-radius:50%}
+.page-hero::after{content:'';position:absolute;bottom:-80px;left:-60px;width:380px;height:380px;background:radial-gradient(circle,rgba(76,175,110,.1) 0%,transparent 70%);border-radius:50%}
+.page-hero-inner{max-width:1160px;margin:0 auto;position:relative;z-index:1}
+.page-eyebrow{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--orange);margin-bottom:14px;font-family:'JetBrains Mono',monospace}
+.page-title{font-family:'Playfair Display',serif;font-size:clamp(38px,4.5vw,62px);font-weight:900;letter-spacing:-2px;line-height:1.05;margin-bottom:16px}
+.page-title em{font-style:italic;color:var(--orange)}
+.page-sub{font-size:17px;color:rgba(255,255,255,.6);max-width:480px;line-height:1.7;font-weight:300}
+
+/* PRODUCTS SECTION */
+.products-section{padding:72px 48px;max-width:1160px;margin:0 auto}
+.filter-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:36px;flex-wrap:wrap;gap:16px}
+.filter-tabs{display:flex;gap:8px;flex-wrap:wrap}
+.filter-tab{padding:8px 20px;border-radius:100px;border:1.5px solid #E5E5E5;background:none;font-size:14px;font-weight:500;cursor:pointer;transition:all .3s;color:var(--mid)}
+.filter-tab.active,.filter-tab:hover{background:var(--orange);border-color:var(--orange);color:#fff}
+.sort-select{padding:8px 16px;border-radius:var(--radius);border:1.5px solid var(--border);background:#fff;font-family:'DM Sans',sans-serif;font-size:14px;color:var(--dark);outline:none;cursor:pointer}
+.products-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:24px}
+.product-card{border-radius:24px;overflow:hidden;transition:transform .4s cubic-bezier(.34,1.56,.64,1),box-shadow .4s;background:#fff}
+.product-card:hover{transform:translateY(-8px);box-shadow:0 24px 48px rgba(0,0,0,.1)}
+.product-thumb{height:200px;display:flex;align-items:center;justify-content:center;font-size:80px;position:relative}
+.prod-badge{position:absolute;top:12px;right:12px;background:#fff;border-radius:100px;padding:4px 12px;font-size:11px;font-weight:700;color:var(--orange)}
+.product-body{padding:24px}
+.prod-name{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;margin-bottom:6px}
+.prod-desc{font-size:14px;color:#888;line-height:1.5;margin-bottom:20px}
+.prod-footer{display:flex;align-items:center;justify-content:space-between}
+.prod-price{font-size:22px;font-weight:700}
+.prod-price sup{font-size:14px;vertical-align:super}
+.add-btn{width:42px;height:42px;border-radius:50%;background:var(--dark);color:#fff;font-size:22px;display:flex;align-items:center;justify-content:center;transition:all .3s}
+.add-btn:hover{background:var(--orange);transform:scale(1.15) rotate(90deg)}
+.prod-tags{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+.ptag{font-size:11px;font-weight:600;padding:3px 10px;border-radius:100px;background:rgba(76,175,110,.12);color:var(--green)}
+
+/* BUNDLE BANNER */
+.bundle-banner{background:linear-gradient(135deg,var(--dark),#2D1A00);color:#fff;border-radius:24px;padding:48px 52px;display:flex;align-items:center;justify-content:space-between;gap:32px;margin:56px 0;flex-wrap:wrap}
+.bundle-text h3{font-family:'Playfair Display',serif;font-size:28px;font-weight:700;margin-bottom:8px}
+.bundle-text p{font-size:15px;color:rgba(255,255,255,.6);max-width:380px;line-height:1.6}
+.bundle-cta{flex-shrink:0;padding:14px 32px;border-radius:100px;background:var(--orange);color:#fff;font-weight:600;font-size:16px;transition:all .3s;white-space:nowrap;display:inline-block}
+.bundle-cta:hover{transform:translateY(-3px);box-shadow:0 12px 32px rgba(255,107,43,.4)}
+
+/* TOAST + CART */
+.toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--dark);color:#fff;padding:14px 26px;border-radius:100px;font-size:15px;font-weight:500;z-index:9999;transition:all .4s cubic-bezier(.34,1.56,.64,1);opacity:0;display:flex;align-items:center;gap:10px;box-shadow:var(--shadow-xl);pointer-events:none}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.cart-bubble{position:fixed;bottom:28px;right:28px;width:58px;height:58px;background:var(--orange);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;cursor:pointer;box-shadow:0 8px 24px rgba(255,107,43,.4);z-index:999;transition:transform .3s}
+.cart-bubble:hover{transform:scale(1.1)}
+.cart-count{position:absolute;top:-4px;right:-4px;width:22px;height:22px;background:var(--dark);color:#fff;border-radius:50%;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;opacity:0;transform:scale(0);transition:all .3s cubic-bezier(.34,1.56,.64,1)}
+.cart-count.show{opacity:1;transform:scale(1)}
+
+/* FOOTER */
+footer{background:var(--dark);color:#fff;padding:56px 48px 36px}
+.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr;gap:60px;margin-bottom:44px;max-width:1160px;margin-left:auto;margin-right:auto}
+.foot-brand-logo{font-size:22px;font-weight:700;letter-spacing:-.4px;margin-bottom:14px}
+.foot-brand-logo span{color:var(--orange)}
+.foot-desc{font-size:14px;color:rgba(255,255,255,.45);line-height:1.7;max-width:250px;margin-bottom:22px}
+.foot-socials{display:flex;gap:10px}
+.social-btn{width:38px;height:38px;border-radius:10px;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;transition:all .3s;cursor:pointer}
+.social-btn:hover{background:var(--orange);transform:translateY(-3px)}
+.social-btn svg{width:18px;height:18px;fill:#fff}
+.foot-col h4{font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:18px;color:rgba(255,255,255,.45)}
+.foot-links{list-style:none;display:flex;flex-direction:column;gap:11px}
+.foot-links a{color:rgba(255,255,255,.5);font-size:14px;transition:color .3s}
+.foot-links a:hover{color:var(--orange)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.08);padding-top:22px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;max-width:1160px;margin:0 auto}
+.foot-copy{font-size:12px;color:rgba(255,255,255,.3)}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(32px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:none}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  nav .nav-links{display:none}
+  .hide-mob{display:none !important}
+  .hamburger{display:flex}
+  .page-hero{padding:100px 24px 48px}
+  .products-section{padding:48px 24px}
+  .bundle-banner{flex-direction:column;padding:32px 24px;text-align:center}
+  footer{padding:48px 24px 32px}
+  .footer-top{grid-template-columns:1fr;gap:32px}
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+<div class="toast" id="toast"></div>
+<div class="cart-bubble" onclick="showCart()">🛒<div class="cart-count" id="cartCount">0</div></div>
+
+<div class="drawer-overlay" id="drawerOverlay" onclick="closeDrawer()"></div>
+<div class="mobile-drawer" id="mobileDrawer">
+  <button class="mob-close" onclick="closeDrawer()">✕</button>
+  <a href="index.html" onclick="closeDrawer()">Home</a>
+  <a href="products.html" onclick="closeDrawer()">Our Juices</a>
+  <a href="about.html" onclick="closeDrawer()">About</a>
+  <a href="contact.html" onclick="closeDrawer()">Get In Touch</a>
+  <div class="drawer-foot"><a href="products.html" class="drawer-cta">Order Now →</a></div>
+</div>
+
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <div class="nav-logo-mark">🧃</div>
+      <span><span style="color:var(--orange)">Fusion</span> Juice</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="products.html" class="active">Our Juices</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Get In Touch</a></li>
+    </ul>
+    <div class="nav-right">
+      <a href="products.html" class="nav-cta hide-mob">Order Now →</a>
+      <button class="hamburger" onclick="openDrawer()"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <div class="page-eyebrow">The full menu</div>
+    <h1 class="page-title">Every <em>flavour,</em><br>all in one place.</h1>
+    <p class="page-sub">Squeezed to order from real fruit. Pick your favourites — we'll have them ready within 24 hours.</p>
+  </div>
+</div>
+
+<div class="products-section">
+  <div class="filter-row">
+    <div class="filter-tabs" id="filterTabs"></div>
+    <select class="sort-select" id="sortSelect" onchange="renderProducts()">
+      <option value="default">Sort: Default</option>
+      <option value="price-asc">Price: Low to High</option>
+      <option value="price-desc">Price: High to Low</option>
+      <option value="name">Name: A–Z</option>
+    </select>
+  </div>
+  <div class="products-grid" id="productsGrid"></div>
+
+  <div class="bundle-banner reveal">
+    <div class="bundle-text">
+      <h3>🎁 Build your own bundle</h3>
+      <p>Mix and match any 6 bottles and save 15%. Perfect for trying new flavours or stocking up on your go-tos.</p>
+    </div>
+    <a href="contact.html" class="bundle-cta">Get In Touch →</a>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="foot-brand-logo"><span>Fusion</span> Juice</div>
+      <p class="foot-desc">Freshly squeezed, made to order. Born in a home kitchen that got a little out of hand.</p>
+      <div class="foot-socials">
+        <div class="social-btn" title="Instagram">
+          <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        </div>
+      </div>
+    </div>
+    <div class="foot-col"><h4>Navigate</h4><ul class="foot-links"><li><a href="index.html">Home</a></li><li><a href="products.html">Our Juices</a></li><li><a href="about.html">About Us</a></li><li><a href="contact.html">Get In Touch</a></li></ul></div>
+    <div class="foot-col"><h4>Info</h4><ul class="foot-links"><li><a href="#">Allergens</a></li><li><a href="#">Sustainability</a></li><li><a href="#">Privacy Policy</a></li><li><a href="#">Terms</a></li></ul></div>
+  </div>
+  <div class="footer-bottom">
+    <span class="foot-copy">© 2024 Fusion Juice. Made with 🍊 in London.</span>
+    <span class="foot-copy">Squeezed fresh since 2023.</span>
+  </div>
+</footer>
+
+<script>
+const ALL = [
+  {name:'Citrus Sunrise',emoji:'🍊',desc:'Orange, lemon & fresh ginger. The ultimate morning wake-up call.',price:4.50,bg:'linear-gradient(135deg,#FFD93D,#FF6B2B)',cat:'citrus',badge:'Best Seller',tags:['Vegan','No Added Sugar']},
+  {name:'Green Fusion',emoji:'🥝',desc:'Apple, kiwi, cucumber & a handful of spinach. Powerfully smooth.',price:4.75,bg:'linear-gradient(135deg,#A8E063,#4CAF6E)',cat:'green',badge:'Staff Pick',tags:['Vegan','Antioxidant']},
+  {name:'Berry Bliss',emoji:'🍓',desc:'Strawberry, raspberry & a squeeze of lime. Summer in a bottle.',price:5.00,bg:'linear-gradient(135deg,#FF85A1,#C77DFF)',cat:'berry',badge:'New',tags:['Vegan','High Vit C']},
+  {name:'Tropical Storm',emoji:'🥭',desc:'Mango, pineapple & passion fruit. A holiday for your taste buds.',price:5.25,bg:'linear-gradient(135deg,#FFD93D,#FF85A1)',cat:'tropical',badge:'',tags:['Vegan','No Additives']},
+  {name:'Lemon Zing',emoji:'🍋',desc:'Pure cold-pressed lemon with turmeric and black pepper.',price:3.75,bg:'linear-gradient(135deg,#FFD93D,#A8E063)',cat:'citrus',badge:'',tags:['Vegan','Anti-Inflammatory']},
+  {name:'Root Revival',emoji:'🥕',desc:'Carrot, beetroot & apple. Earthy, sweet, seriously good for you.',price:4.25,bg:'linear-gradient(135deg,#FF6B2B,#C77DFF)',cat:'green',badge:'',tags:['Vegan','Iron Rich']},
+  {name:'Watermelon Crush',emoji:'🍉',desc:'Fresh watermelon with mint and a squeeze of lime.',price:4.50,bg:'linear-gradient(135deg,#FF85A1,#FFD93D)',cat:'berry',badge:'Summer Special',tags:['Vegan','Hydrating']},
+  {name:'Coconut Sunrise',emoji:'🥥',desc:'Coconut water, pineapple & orange. A tropical morning ritual.',price:5.50,bg:'linear-gradient(135deg,#A8E063,#FFD93D)',cat:'tropical',badge:'',tags:['Vegan','Electrolytes']},
+  {name:'Pineapple Mint',emoji:'🍍',desc:'Cold-pressed pineapple with fresh spearmint. Crisp and bright.',price:4.50,bg:'linear-gradient(135deg,#FFD93D,#4CAF6E)',cat:'tropical',badge:'',tags:['Vegan','Digestive']},
+  {name:'Grapefruit Blush',emoji:'🍇',desc:'Pink grapefruit, orange and a hint of rose water.',price:4.75,bg:'linear-gradient(135deg,#FF85A1,#FFD93D)',cat:'citrus',badge:'',tags:['Vegan','Vitamin C']},
+  {name:'Apple & Ginger',emoji:'🍏',desc:'Crisp Bramley apple with warming fresh ginger root.',price:4.25,bg:'linear-gradient(135deg,#A8E063,#FFD93D)',cat:'green',badge:'',tags:['Vegan','Immune Boost']},
+  {name:'Dark Berry',emoji:'🫐',desc:'Blueberry, blackberry and pomegranate. Deep, rich and full of antioxidants.',price:5.50,bg:'linear-gradient(135deg,#C77DFF,#FF85A1)',cat:'berry',badge:'Limited',tags:['Vegan','Antioxidant']},
+];
+
+const CATS = [{k:'all',l:'All'},{k:'citrus',l:'🍊 Citrus'},{k:'green',l:'🥬 Green'},{k:'berry',l:'🍓 Berry'},{k:'tropical',l:'🥭 Tropical'}];
+let activeF = 'all', cart = 0;
+
+function renderFilters() {
+  document.getElementById('filterTabs').innerHTML = CATS.map(c =>
+    `<button class="filter-tab${c.k===activeF?' active':''}" onclick="setFilter('${c.k}',this)">${c.l}</button>`
+  ).join('');
+}
+function setFilter(k, btn) {
+  activeF = k;
+  document.querySelectorAll('.filter-tab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderProducts();
+}
+function renderProducts() {
+  let list = activeF === 'all' ? [...ALL] : ALL.filter(p => p.cat === activeF);
+  const sort = document.getElementById('sortSelect').value;
+  if (sort === 'price-asc') list.sort((a,b) => a.price - b.price);
+  else if (sort === 'price-desc') list.sort((a,b) => b.price - a.price);
+  else if (sort === 'name') list.sort((a,b) => a.name.localeCompare(b.name));
+
+  const grid = document.getElementById('productsGrid');
+  grid.innerHTML = list.map(p => `
+    <div class="product-card">
+      <div class="product-thumb" style="background:${p.bg}">
+        ${p.badge ? `<div class="prod-badge">${p.badge}</div>` : ''}
+        <span style="font-size:80px">${p.emoji}</span>
+      </div>
+      <div class="product-body">
+        <div class="prod-tags">${p.tags.map(t=>`<span class="ptag">${t}</span>`).join('')}</div>
+        <div class="prod-name">${p.name}</div>
+        <div class="prod-desc">${p.desc}</div>
+        <div class="prod-footer">
+          <div class="prod-price"><sup>£</sup>${p.price.toFixed(2)}</div>
+          <button class="add-btn" onclick="addCart('${p.name}','${p.emoji}')">+</button>
+        </div>
+      </div>
+    </div>`).join('');
+
+  grid.querySelectorAll('.product-card').forEach((el,i) => {
+    el.style.opacity='0'; el.style.transform='translateY(24px)';
+    el.style.transition=`opacity .4s ${i*.06}s ease,transform .4s ${i*.06}s ease`;
+    requestAnimationFrame(() => requestAnimationFrame(() => { el.style.opacity='1'; el.style.transform='none'; }));
+  });
+}
+
+function addCart(name, emoji) {
+  cart++;
+  const c = document.getElementById('cartCount');
+  c.textContent = cart; c.classList.add('show');
+  toast(`${emoji} ${name} added!`);
+}
+function showCart() {
+  if (!cart) { toast('🛒 Your cart is empty — pick some juice!'); return; }
+  toast(`🛒 ${cart} item${cart>1?'s':''} in cart. Checkout coming soon!`);
+}
+let toastT;
+function toast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg; el.classList.add('show');
+  clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show'), 2600);
+}
+function openDrawer()  { document.getElementById('mobileDrawer').classList.add('open'); document.getElementById('drawerOverlay').classList.add('show'); }
+function closeDrawer() { document.getElementById('mobileDrawer').classList.remove('open'); document.getElementById('drawerOverlay').classList.remove('show'); }
+window.addEventListener('scroll', () => document.getElementById('navbar').classList.toggle('scrolled', scrollY > 40));
+const ro = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); }), {threshold:.15});
+document.querySelectorAll('.reveal').forEach(el => ro.observe(el));
+const cur = document.getElementById('cursor'), ring = document.getElementById('cursorRing');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove', e => { mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px'; });
+(function loop(){ rx+=(mx-rx)*.12;ry+=(my-ry)*.12;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(loop); })();
+document.querySelectorAll('a,button,.product-card,.add-btn').forEach(el => {
+  el.addEventListener('mouseenter', () => { cur.style.width='32px';cur.style.height='32px';ring.style.width='56px';ring.style.height='56px'; });
+  el.addEventListener('mouseleave', () => { cur.style.width='18px';cur.style.height='18px';ring.style.width='42px';ring.style.height='42px'; });
+});
+renderFilters();
+renderProducts();
+</script>
+</body>
+</html>
